@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vật lí 12 – Tóm tắt Chương I &amp; II</title>
+<style>.view[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>/* Giao diện chung cho toàn bộ trang Vật lí 12 */
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e0d6;
+  --c1:#d9480f; --c1soft:#fff1e8; --c2:#1864ab; --c2soft:#e7f1fb;
+  --ok:#2b8a3e; --oksoft:#ebf7ee; --warn:#e67700; --warnsoft:#fff6e0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+header.hero{padding:48px 24px 36px;background:linear-gradient(135deg,#1d2433 0%,#2e3a55 100%);color:#fff}
+.hero-inner{max-width:1120px;margin:0 auto}
+.hero .tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;font-weight:800;line-height:1.2}
+.hero p{margin:0;opacity:.85;max-width:720px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:#fff}
+.chip.c1{background:var(--c1)} .chip.c2{background:var(--c2)}
+.layout{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;gap:32px;padding:32px 24px 80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+nav.toc h4{margin:16px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+nav.toc h4.c1{color:var(--c1)} nav.toc h4.c2{color:var(--c2)}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+nav.toc a:hover,nav.toc a.active{color:var(--ink);border-left-color:var(--ink);background:#fff}
+.chapter-head{border-radius:16px;padding:22px 26px;margin:8px 0 22px;color:#fff}
+.chapter-head.c1{background:var(--c1)} .chapter-head.c2{background:var(--c2)}
+.chapter-head small{opacity:.85;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.chapter-head h2{margin:2px 0 0;font-size:28px}
+section.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:20px;scroll-margin-top:16px}
+section.lesson h3{margin:0 0 14px;font-size:21px;display:flex;gap:10px;align-items:baseline}
+.num{font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.ch1 .num{background:var(--c1soft);color:var(--c1)} .ch2 .num{background:var(--c2soft);color:var(--c2)}
+h5{font-size:15px;margin:18px 0 6px}
+ul{padding-left:22px;margin:6px 0} li{margin:3px 0}
+.formula{border-radius:12px;padding:14px 18px;margin:14px 0;display:flex;flex-direction:column;gap:6px}
+.ch1 .formula{background:var(--c1soft);border-left:4px solid var(--c1)}
+.ch2 .formula{background:var(--c2soft);border-left:4px solid var(--c2)}
+.formula .f{font-size:1.25em;text-align:center;padding:4px 0;overflow-x:auto}
+.formula .where{font-size:14px;color:var(--muted)}
+.note{background:var(--warnsoft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.note b{color:var(--warn)}
+.tip{background:var(--oksoft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.tip b{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+.tablewrap{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mini h6{margin:0 0 4px;font-size:14px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.graph{display:flex;justify-content:center;margin:8px 0}
+.summary{background:#1d2433;color:#fff;border-radius:16px;padding:24px 26px;margin-top:28px}
+.summary h3{margin:0 0 12px}
+.summary table th{background:#2e3a55;color:#fff;border-color:#3b4866}
+.summary table td{border-color:#3b4866}
+.summary .katex{color:#fff}
+.flip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fcfbf8}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:13px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;max-height:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+  .grid2{grid-template-columns:1fr}
+}
+
+/* ===== Thanh menu trên cùng (dùng chung các trang) ===== */
+.topbar{background:#151b27;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.brand span{color:#ff8a4c}
+.menu{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.menu li{margin:0}
+.menu a{display:block;padding:8px 14px;border-radius:999px;color:#d6dbe6;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.menu a:hover{background:#ffffff1a;color:#fff}
+.menu a[aria-current="page"]{background:#fff;color:#1d2433}
+nav.toc{top:78px;max-height:calc(100vh - 98px)}
+section.lesson,.chapter-head,.summary{scroll-margin-top:76px}
+@media (max-width:700px){
+  .topbar-inner{flex-direction:column;align-items:stretch;gap:4px;padding:8px 12px}
+  .brand{text-align:center}
+  .menu{justify-content:space-between}
+  .menu a{padding:7px 10px;font-size:14px}
+}
+
+/* ===== Ảnh, video, khung nhúng ===== */
+figure.media{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.media img,figure.media video{display:block;width:100%;height:auto;background:#f7f5f0}
+figure.media figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.embed{position:relative;aspect-ratio:16/10;background:#eef1f6}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ===== Trang phụ ===== */
+.page-hero{padding:40px 24px 30px;background:linear-gradient(135deg,#1d2433 0%,#2e3a55 100%);color:#fff}
+.page-hero h1{font-size:clamp(26px,3.6vw,38px);margin:0 0 8px;font-weight:800}
+.page-hero p{margin:0;opacity:.85;max-width:720px}
+.page{max-width:880px;margin:0 auto;padding:32px 24px 72px}
+.page h2{font-size:22px;margin:28px 0 10px}
+.page h2:first-child{margin-top:0}
+.page a{color:var(--c2);font-weight:600}
+.page ol,.page ul{padding-left:22px}
+.news{display:grid;gap:18px;padding:0;list-style:none}
+.news article{display:grid;grid-template-columns:220px 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.news img{width:100%;height:100%;object-fit:cover;background:#f7f5f0;border-right:1px solid var(--line)}
+.news .body{padding:16px 20px}
+.news time{font-size:13px;color:var(--muted);font-weight:600}
+.news h2{font-size:19px;margin:4px 0 8px}
+.news p{margin:0 0 8px}
+@media (max-width:640px){.news article{grid-template-columns:1fr}.news img{height:180px;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ===== Form góp ý ===== */
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label,.field legend{font-weight:600;font-size:15px}
+.field input[type=text],.field input[type=email],.field select,.field textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #cfc9bb;border-radius:10px;background:#fff;color:var(--ink)}
+.field textarea{min-height:130px;resize:vertical}
+.field :focus-visible{outline:3px solid #74a9d855;border-color:var(--c2)}
+.field [aria-invalid=true]{border-color:#c92a2a;background:#fff5f5}
+fieldset.field{border:0;padding:0;margin:0 0 16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px 18px}
+.choices label{font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.choices input,.check input{accent-color:var(--c2);width:17px;height:17px}
+.check{display:flex;gap:8px;align-items:flex-start;margin-bottom:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;padding:10px 20px;border-radius:10px;border:0;cursor:pointer}
+.btn.primary{background:var(--c2);color:#fff}
+.btn.ghost{background:#eceae4;color:var(--ink)}
+.form-msg{margin:16px 0 0;padding:12px 14px;border-radius:10px;font-weight:600}
+.form-msg.ok{background:var(--oksoft);color:var(--ok)}
+.form-msg.err{background:#fff0f0;color:#c92a2a}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.form-row{grid-template-columns:1fr}}
+main{min-width:0}
+footer a{color:var(--c2)}
+.embed-video{aspect-ratio:16/9}
+.yt-card{position:absolute;inset:0;display:block;background:#000 center/cover no-repeat}
+.yt-card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.65))}
+.yt-card span{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:#f00;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.yt-card span::after{content:"";position:absolute;left:31px;top:16px;border-left:20px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.yt-card em{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-style:normal;font-weight:700;font-size:15px}
+.yt-card:hover span{background:#cc0000}
+</style>
+
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="#trang-chu">Vật lí 12 <span>·</span> Ôn tập</a><nav aria-label="Menu chính"><ul class="menu"><li><a href="#trang-chu">Tóm tắt</a></li>
+<li><a href="#trang-gioi-thieu">Giới thiệu</a></li>
+<li><a href="#trang-tin-tuc">Tin tức</a></li>
+<li><a href="#trang-lien-he">Liên hệ</a></li>
+</ul></nav></div></div>
+<div class="view" id="trang-chu">
+<header class="hero">
+  <div class="hero-inner">
+    <span class="tag">Vật lí 12 · Kết nối tri thức với cuộc sống</span>
+    <h1>Tóm tắt lí thuyết trọng điểm<br>Chương I &amp; Chương II</h1>
+    <p>Kiến thức cốt lõi, công thức cần nhớ và lưu ý hay gặp khi làm bài. Bấm vào mục lục để chuyển nhanh giữa các bài.</p>
+    <div class="chips">
+      <a class="chip c1" href="#ch1">Chương I · Vật lí nhiệt</a>
+      <a class="chip c2" href="#ch2">Chương II · Khí lí tưởng</a>
+      <a class="chip" style="background:#ffffff22" href="#tong-ket">Bảng công thức</a>
+      <a class="chip" style="background:#ffffff22" href="#tu-kiem-tra">Tự kiểm tra</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <h4 class="c1">Chương I · Vật lí nhiệt</h4>
+  <a href="#bai1">1. Cấu trúc của chất. Sự chuyển thể</a>
+  <a href="#bai2">2. Nội năng. Định luật I NĐLH</a>
+  <a href="#bai3">3. Nhiệt độ. Thang nhiệt độ</a>
+  <a href="#bai4">4. Nhiệt dung riêng</a>
+  <a href="#bai5">5. Nhiệt nóng chảy riêng</a>
+  <a href="#bai6">6. Nhiệt hoá hơi riêng</a>
+  <h4 class="c2">Chương II · Khí lí tưởng</h4>
+  <a href="#bai8">8. Mô hình động học phân tử khí</a>
+  <a href="#bai9">9. Định luật Boyle</a>
+  <a href="#bai10">10. Định luật Charles</a>
+  <a href="#bai11">11. Phương trình trạng thái</a>
+  <a href="#bai12">12. Áp suất khí theo mô hình ĐHPT</a>
+  <a href="#bai13">13. Động năng phân tử khí</a>
+  <h4>Ôn tập</h4>
+  <a href="#tong-ket">Bảng công thức</a>
+  <a href="#tu-kiem-tra">Tự kiểm tra</a>
+</nav>
+
+<main>
+<!-- ===================== CHƯƠNG I ===================== -->
+<div class="chapter-head c1" id="ch1"><small>Chương I</small><h2>Vật lí nhiệt</h2></div>
+<div class="ch1">
+
+<section class="lesson" id="bai1">
+  <h3><span class="num">Bài 1</span> Cấu trúc của chất. Sự chuyển thể</h3>
+  <h5>Mô hình động học phân tử về cấu tạo chất</h5>
+  <ul>
+    <li>Các chất được cấu tạo từ các hạt riêng biệt là <b>phân tử</b> (nguyên tử).</li>
+    <li>Các phân tử <b>chuyển động hỗn loạn, không ngừng</b>; nhiệt độ càng cao thì chuyển động càng nhanh.</li>
+    <li>Giữa các phân tử có <b>lực hút và lực đẩy</b> (lực liên kết phân tử).</li>
+  </ul>
+  <h5>So sánh ba thể của chất</h5>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Rắn</th><th>Lỏng</th><th>Khí</th></tr>
+    <tr><td><b>Khoảng cách phân tử</b></td><td>Rất gần nhau</td><td>Gần nhau (xa hơn rắn)</td><td>Rất xa nhau</td></tr>
+    <tr><td><b>Sắp xếp</b></td><td>Trật tự (kết tinh)</td><td>Kém trật tự</td><td>Không trật tự</td></tr>
+    <tr><td><b>Chuyển động</b></td><td>Dao động quanh vị trí cân bằng cố định</td><td>Dao động quanh VTCB, VTCB có thể di chuyển</td><td>Chuyển động hỗn loạn về mọi phía</td></tr>
+    <tr><td><b>Lực liên kết</b></td><td>Rất mạnh</td><td>Mạnh hơn khí, yếu hơn rắn</td><td>Rất yếu</td></tr>
+    <tr><td><b>Hình dạng / thể tích</b></td><td>Xác định / xác định</td><td>Theo bình chứa / xác định</td><td>Theo bình chứa / chiếm toàn bộ bình</td></tr>
+  </table></div>
+  <h5>Sự chuyển thể</h5>
+  <div class="graph">
+    <svg viewBox="0 0 520 230" width="100%" style="max-width:520px">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9480f"/></marker></defs>
+      <rect x="20" y="150" width="110" height="50" rx="10" fill="#fff1e8" stroke="#d9480f"/><text x="75" y="181" text-anchor="middle" font-weight="700">RẮN</text>
+      <rect x="390" y="150" width="110" height="50" rx="10" fill="#fff1e8" stroke="#d9480f"/><text x="445" y="181" text-anchor="middle" font-weight="700">LỎNG</text>
+      <rect x="205" y="15" width="110" height="50" rx="10" fill="#fff1e8" stroke="#d9480f"/><text x="260" y="46" text-anchor="middle" font-weight="700">KHÍ (HƠI)</text>
+      <path d="M135 165 L385 165" stroke="#d9480f" stroke-width="2" marker-end="url(#ar)"/><text x="260" y="158" text-anchor="middle" font-size="13">nóng chảy</text>
+      <path d="M385 188 L135 188" stroke="#d9480f" stroke-width="2" marker-end="url(#ar)"/><text x="260" y="206" text-anchor="middle" font-size="13">đông đặc</text>
+      <path d="M430 145 L310 70" stroke="#d9480f" stroke-width="2" marker-end="url(#ar)"/><text x="395" y="98" font-size="13">hoá hơi</text>
+      <path d="M300 72 L412 145" stroke="#d9480f" stroke-width="2" marker-end="url(#ar)"/><text x="345" y="135" font-size="13">ngưng tụ</text>
+      <path d="M80 145 L205 62" stroke="#d9480f" stroke-width="2" marker-end="url(#ar)"/><text x="58" y="98" font-size="13">thăng hoa</text>
+      <path d="M215 72 L105 145" stroke="#d9480f" stroke-width="2" marker-end="url(#ar)"/><text x="140" y="135" font-size="13">ngưng kết</text>
+    </svg>
+  </div>
+  <figure class="media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dry-ice-09560.jpg?width=960" loading="lazy" referrerpolicy="no-referrer" alt="Viên đá khô thả vào nước nóng bốc khói trắng">
+    <figcaption>Đá khô (CO₂ rắn) thăng hoa thành khí khi thả vào nước nóng. Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Dry-ice-09560.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
+  <figure class="media"><div class="embed embed-video"><iframe src="https://www.youtube.com/embed/GPbJzy6BRtU" title="Vật lí 12 Bài 1: Cấu trúc của chất, sự chuyển thể" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <figcaption>Video: Bài giảng Bài 1 – Cấu trúc của chất, sự chuyển thể (vninfographic). Nếu video không phát, <a href="https://www.youtube.com/watch?v=GPbJzy6BRtU" target="_blank" rel="noopener">xem trên YouTube</a>.</figcaption></figure>
+  <ul>
+    <li><b>Chất rắn kết tinh</b> (nước đá, kim loại…) nóng chảy ở <b>nhiệt độ xác định</b>; trong khi nóng chảy nhiệt độ không đổi. <b>Chất rắn vô định hình</b> (thuỷ tinh, nhựa…) không có nhiệt độ nóng chảy xác định.</li>
+    <li><b>Bay hơi</b>: xảy ra ở <i>mọi nhiệt độ</i>, chỉ ở <i>bề mặt</i> chất lỏng; nhanh hơn khi nhiệt độ cao, diện tích mặt thoáng lớn, có gió.</li>
+    <li><b>Sôi</b>: xảy ra ở <i>nhiệt độ sôi</i> xác định (phụ thuộc áp suất), ở cả <i>bề mặt và trong lòng</i> chất lỏng; trong khi sôi nhiệt độ không đổi.</li>
+  </ul>
+</section>
+
+<section class="lesson" id="bai2">
+  <h3><span class="num">Bài 2</span> Nội năng. Định luật I của nhiệt động lực học</h3>
+  <h5>Nội năng</h5>
+  <ul>
+    <li><b>Nội năng</b> \(U\) của vật là tổng <b>động năng</b> và <b>thế năng</b> của các phân tử cấu tạo nên vật.</li>
+    <li>Động năng phân tử phụ thuộc <b>nhiệt độ</b>; thế năng tương tác phụ thuộc <b>khoảng cách phân tử (thể tích)</b> ⇒ \(U = f(T, V)\).</li>
+    <li>Hai cách làm thay đổi nội năng: <b>thực hiện công</b> (cọ xát, nén khí…) và <b>truyền nhiệt</b> (dẫn nhiệt, đối lưu, bức xạ). Phần nội năng truyền đi trong quá trình truyền nhiệt gọi là <b>nhiệt lượng</b> \(Q\).</li>
+  </ul>
+  <h5>Định luật I của nhiệt động lực học</h5>
+  <div class="formula">
+    <div class="f">\(\Delta U = A + Q\)</div>
+    <div class="where">Độ biến thiên nội năng của vật bằng tổng công và nhiệt lượng mà vật nhận được.</div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Quy ước dấu</th><th>&gt; 0</th><th>&lt; 0</th></tr>
+    <tr><td>\(Q\)</td><td>Vật <b>nhận</b> nhiệt lượng</td><td>Vật <b>truyền</b> (toả) nhiệt lượng</td></tr>
+    <tr><td>\(A\)</td><td>Vật <b>nhận</b> công (bị nén)</td><td>Vật <b>thực hiện</b> công (dãn nở)</td></tr>
+    <tr><td>\(\Delta U\)</td><td>Nội năng tăng</td><td>Nội năng giảm</td></tr>
+  </table></div>
+  <div class="note"><b>Lưu ý:</b> Khí dãn nở đẩy pit-tông ⇒ khí thực hiện công ⇒ \(A&lt;0\). Công của khí ở áp suất không đổi có độ lớn \(|A| = p\,|\Delta V|\).</div>
+</section>
+
+<section class="lesson" id="bai3">
+  <h3><span class="num">Bài 3</span> Nhiệt độ. Thang nhiệt độ – Nhiệt kế</h3>
+  <ul>
+    <li><b>Nhiệt độ</b> là đại lượng đặc trưng cho mức độ nóng, lạnh của vật; nhiệt độ càng cao, các phân tử chuyển động càng nhanh.</li>
+    <li>Năng lượng nhiệt tự truyền từ vật có <b>nhiệt độ cao hơn</b> sang vật có <b>nhiệt độ thấp hơn</b>. Khi hai vật có cùng nhiệt độ thì <b>cân bằng nhiệt</b>, không còn truyền nhiệt.</li>
+  </ul>
+  <div class="grid2">
+    <div class="mini"><h6>Thang Celsius (°C)</h6>Mốc: 0 °C – nước đá đang tan; 100 °C – nước sôi (ở áp suất 1 atm). Chia 100 khoảng bằng nhau.</div>
+    <div class="mini"><h6>Thang Kelvin (K) – nhiệt độ tuyệt đối</h6>0 K là <b>độ không tuyệt đối</b> (= −273,15 °C), nhiệt độ thấp nhất có thể. Đơn vị SI của nhiệt độ.</div>
+  </div>
+  <div class="formula">
+    <div class="f">\(T\,(\text{K}) = t\,(^\circ\text{C}) + 273\) &nbsp;&nbsp;(chính xác: 273,15)</div>
+    <div class="where">Độ chia 1 K bằng 1 °C ⇒ \(\Delta T = \Delta t\). Tham khảo: \(t(^\circ\text{F}) = 1{,}8\,t(^\circ\text{C}) + 32\).</div>
+  </div>
+  <figure class="media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Clinical_thermometer_38.7.JPG?width=960" loading="lazy" referrerpolicy="no-referrer" alt="Nhiệt kế thủy ngân y tế chỉ 38,7 °C">
+    <figcaption>Nhiệt kế y tế hoạt động dựa trên sự nở vì nhiệt của thủy ngân; ở đây chỉ 38,7 °C, tức khoảng 311,9 K. Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Clinical_thermometer_38.7.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
+  <ul>
+    <li><b>Nhiệt kế</b> hoạt động dựa trên một tính chất vật lí thay đổi theo nhiệt độ: sự nở vì nhiệt (nhiệt kế chất lỏng), điện trở (nhiệt điện trở), suất điện động nhiệt điện (cặp nhiệt điện), bức xạ hồng ngoại (nhiệt kế hồng ngoại)…</li>
+  </ul>
+</section>
+
+<section class="lesson" id="bai4">
+  <h3><span class="num">Bài 4</span> Nhiệt dung riêng</h3>
+  <div class="formula">
+    <div class="f">\(Q = m\,c\,\Delta T = m\,c\,(T_2 - T_1)\)</div>
+    <div class="where">\(m\) (kg): khối lượng · \(c\) (J/kg·K): nhiệt dung riêng · \(\Delta T\) (K hoặc °C): độ tăng nhiệt độ</div>
+  </div>
+  <ul>
+    <li><b>Nhiệt dung riêng</b> của một chất là nhiệt lượng cần truyền cho <b>1 kg</b> chất đó để nhiệt độ tăng thêm <b>1 K</b> (1 °C).</li>
+    <li>Ví dụ: nước \(c \approx 4\,200\) J/kg·K (rất lớn ⇒ dùng làm chất làm mát, điều hoà khí hậu); nhôm ≈ 880; đồng ≈ 380 J/kg·K.</li>
+  </ul>
+  <div class="tip"><b>Phương trình cân bằng nhiệt:</b> khi các vật chỉ trao đổi nhiệt với nhau, \(Q_{\text{toả}} = Q_{\text{thu}}\).</div>
+</section>
+
+<section class="lesson" id="bai5">
+  <h3><span class="num">Bài 5</span> Nhiệt nóng chảy riêng</h3>
+  <div class="formula">
+    <div class="f">\(Q = \lambda\,m\)</div>
+    <div class="where">\(\lambda\) (J/kg): nhiệt nóng chảy riêng · \(m\) (kg): khối lượng phần chất rắn nóng chảy ở nhiệt độ nóng chảy</div>
+  </div>
+  <ul>
+    <li><b>Nhiệt nóng chảy riêng</b> là nhiệt lượng cần cung cấp để <b>1 kg</b> chất rắn kết tinh nóng chảy hoàn toàn <b>ở nhiệt độ nóng chảy</b>.</li>
+    <li>Nước đá: \(\lambda \approx 3{,}34\cdot10^{5}\) J/kg. Khi đông đặc, vật <b>toả ra</b> nhiệt lượng đúng bằng \(\lambda m\).</li>
+  </ul>
+  <figure class="media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ice_water.jpg?width=960" loading="lazy" referrerpolicy="no-referrer" alt="Cốc nước có đá viên">
+    <figcaption>Nước đá đang tan trong cốc nước: nhiệt độ hỗn hợp giữ gần 0 °C cho đến khi đá tan hết. Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Ice_water.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
+  <div class="note"><b>Lưu ý:</b> Bài toán “làm nóng chảy từ nhiệt độ ban đầu thấp hơn” cần cộng hai giai đoạn: \(Q = m c\,(t_{nc} - t_1) + \lambda m\).</div>
+</section>
+
+<section class="lesson" id="bai6">
+  <h3><span class="num">Bài 6</span> Nhiệt hoá hơi riêng</h3>
+  <div class="formula">
+    <div class="f">\(Q = L\,m\)</div>
+    <div class="where">\(L\) (J/kg): nhiệt hoá hơi riêng · \(m\) (kg): khối lượng chất lỏng hoá hơi ở nhiệt độ không đổi</div>
+  </div>
+  <ul>
+    <li><b>Nhiệt hoá hơi riêng</b> là nhiệt lượng cần cung cấp để <b>1 kg</b> chất lỏng hoá hơi hoàn toàn <b>ở nhiệt độ xác định</b> (thường là nhiệt độ sôi).</li>
+    <li>Nước ở 100 °C: \(L \approx 2{,}26\cdot10^{6}\) J/kg. Khi ngưng tụ, hơi <b>toả ra</b> nhiệt lượng \(Lm\) (vì vậy bỏng hơi nước nguy hiểm hơn bỏng nước sôi).</li>
+  </ul>
+  <div class="tip"><b>Mẹo:</b> Đun nước đá ở −10 °C thành hơi ở 100 °C:
+  \(Q = m c_{đá}\cdot10 + \lambda m + m c_{nước}\cdot100 + L m\). Chú ý các đoạn nằm ngang trên đồ thị \(t\)–\(Q\) là giai đoạn chuyển thể.</div>
+</section>
+</div>
+
+<!-- ===================== CHƯƠNG II ===================== -->
+<div class="chapter-head c2" id="ch2"><small>Chương II</small><h2>Khí lí tưởng</h2></div>
+<div class="ch2">
+
+<section class="lesson" id="bai8">
+  <h3><span class="num">Bài 8</span> Mô hình động học phân tử chất khí</h3>
+  <ul>
+    <li>Chất khí gồm các phân tử có kích thước rất nhỏ so với khoảng cách giữa chúng.</li>
+    <li>Các phân tử khí <b>chuyển động hỗn loạn không ngừng</b>; nhiệt độ càng cao thì chuyển động càng nhanh (bằng chứng: <b>chuyển động Brown</b>).</li>
+    <li>Khi chuyển động, phân tử khí <b>va chạm</b> với nhau và với thành bình; va chạm với thành bình gây ra <b>áp suất</b> chất khí.</li>
+  </ul>
+  <figure class="media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brownian_motion_gamboge.jpg?width=960" loading="lazy" referrerpolicy="no-referrer" alt="Quỹ đạo chuyển động Brown của các hạt nhỏ được ghi lại dưới kính hiển vi">
+    <figcaption>Quỹ đạo chuyển động Brown của các hạt nhỏ quan sát dưới kính hiển vi. Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Brownian_motion_gamboge.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
+  <h5>Video thí nghiệm</h5>
+  <figure class="media"><div class="embed embed-video"><iframe src="https://www.youtube.com/embed/NCE8RdMjuqk" title="Thí nghiệm quan sát chuyển động Brown trong không khí" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <figcaption>Video: Thí nghiệm quan sát chuyển động Brown trong không khí (Bài 8). Nếu video không phát, <a href="https://www.youtube.com/watch?v=NCE8RdMjuqk" target="_blank" rel="noopener">xem trên YouTube</a>.</figcaption></figure>
+  <h5>Khí lí tưởng</h5>
+  <ul>
+    <li>Phân tử coi như <b>chất điểm</b>; chỉ tương tác khi <b>va chạm</b>; va chạm là <b>hoàn toàn đàn hồi</b>.</li>
+    <li>Khí thực ở áp suất thấp, nhiệt độ không quá thấp gần đúng là khí lí tưởng.</li>
+  </ul>
+  <h5>Lượng chất</h5>
+  <div class="formula">
+    <div class="f">\(n = \dfrac{N}{N_A} = \dfrac{m}{M}\)</div>
+    <div class="where">\(N_A = 6{,}02\cdot10^{23}\) mol⁻¹ (hằng số Avogadro) · \(M\): khối lượng mol (g/mol hoặc kg/mol) · Ở đktc (0 °C, 1 atm), 1 mol khí chiếm 22,4 L.</div>
+  </div>
+  <div class="note"><b>Thông số trạng thái</b> của một lượng khí: áp suất \(p\), thể tích \(V\), nhiệt độ tuyệt đối \(T\). Đổi đơn vị: 1 atm = 1,013·10⁵ Pa = 760 mmHg; 1 L = 1 dm³ = 10⁻³ m³.</div>
+</section>
+
+<section class="lesson" id="bai9">
+  <h3><span class="num">Bài 9</span> Định luật Boyle (quá trình đẳng nhiệt)</h3>
+  <p>Với một lượng khí xác định, khi <b>nhiệt độ không đổi</b>, áp suất tỉ lệ nghịch với thể tích.</p>
+  <div class="formula">
+    <div class="f">\(pV = \text{hằng số} \quad\Rightarrow\quad p_1V_1 = p_2V_2\)</div>
+  </div>
+  <div class="graph">
+    <svg viewBox="0 0 300 200" width="100%" style="max-width:320px">
+      <line x1="40" y1="170" x2="280" y2="170" stroke="#1d2433"/><line x1="40" y1="170" x2="40" y2="15" stroke="#1d2433"/>
+      <text x="282" y="186" font-size="13">V</text><text x="24" y="20" font-size="13">p</text>
+      <path d="M60 25 Q 80 140 270 155" fill="none" stroke="#1864ab" stroke-width="2.5"/>
+      <path d="M85 25 Q 110 120 270 135" fill="none" stroke="#74a9d8" stroke-width="2.5"/>
+      <text x="200" y="168" font-size="12" fill="#1864ab">T₁</text><text x="200" y="118" font-size="12" fill="#3b7bbf">T₂ &gt; T₁</text>
+      <text x="160" y="198" font-size="12" text-anchor="middle" fill="#5b6475">Đường đẳng nhiệt trong (p, V): hypebol</text>
+    </svg>
+  </div>
+  <figure class="media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bike_pump.jpg?width=960" loading="lazy" referrerpolicy="no-referrer" alt="Bơm xe đạp loại đứng">
+    <figcaption>Bơm xe đạp: khi ấn pit-tông, thể tích khí trong xilanh giảm nên áp suất tăng – một ứng dụng quen thuộc của định luật Boyle. Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Bike_pump.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
+  <figure class="media"><div class="embed embed-video"><iframe src="https://www.youtube.com/embed/sYOzgMPKF-0" title="Thí nghiệm kiểm chứng định luật Boyle" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <figcaption>Video: Thí nghiệm kiểm chứng định luật Boyle trong quá trình đẳng nhiệt. Nếu video không phát, <a href="https://www.youtube.com/watch?v=sYOzgMPKF-0" target="_blank" rel="noopener">xem trên YouTube</a>.</figcaption></figure>
+  <ul><li>Trong hệ (p, V): đường hypebol; đường càng xa gốc toạ độ ứng với nhiệt độ càng cao. Trong hệ (p, T) hoặc (V, T): đường thẳng vuông góc với trục T.</li>
+</ul>
+</section>
+
+<section class="lesson" id="bai10">
+  <h3><span class="num">Bài 10</span> Định luật Charles (quá trình đẳng áp)</h3>
+  <p>Với một lượng khí xác định, khi <b>áp suất không đổi</b>, thể tích tỉ lệ thuận với nhiệt độ tuyệt đối.</p>
+  <div class="formula">
+    <div class="f">\(\dfrac{V}{T} = \text{hằng số} \quad\Rightarrow\quad \dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}\)</div>
+  </div>
+  <div class="graph">
+    <svg viewBox="0 0 300 200" width="100%" style="max-width:320px">
+      <line x1="40" y1="170" x2="280" y2="170" stroke="#1d2433"/><line x1="40" y1="170" x2="40" y2="15" stroke="#1d2433"/>
+      <text x="282" y="186" font-size="13">T (K)</text><text x="24" y="20" font-size="13">V</text><text x="30" y="185" font-size="12">O</text>
+      <line x1="40" y1="170" x2="110" y2="128" stroke="#1864ab" stroke-dasharray="4 4"/>
+      <line x1="110" y1="128" x2="260" y2="38" stroke="#1864ab" stroke-width="2.5"/>
+      <line x1="40" y1="170" x2="110" y2="145" stroke="#74a9d8" stroke-dasharray="4 4"/>
+      <line x1="110" y1="145" x2="270" y2="88" stroke="#74a9d8" stroke-width="2.5"/>
+      <text x="230" y="40" font-size="12" fill="#1864ab">p₁</text><text x="245" y="112" font-size="12" fill="#3b7bbf">p₂ &gt; p₁</text>
+      <text x="160" y="198" font-size="12" text-anchor="middle" fill="#5b6475">Đường đẳng áp trong (V, T): đường thẳng kéo dài qua O</text>
+    </svg>
+  </div>
+  <div class="note"><b>Lưu ý:</b> Luôn dùng nhiệt độ <b>Kelvin</b> trong công thức. Trong hệ (V, T), đường đẳng áp có độ dốc càng nhỏ thì áp suất càng lớn.</div>
+</section>
+
+<section class="lesson" id="bai11">
+  <h3><span class="num">Bài 11</span> Phương trình trạng thái của khí lí tưởng</h3>
+  <div class="formula">
+    <div class="f">\(\dfrac{pV}{T} = \text{hằng số} \quad\Rightarrow\quad \dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}\)</div>
+    <div class="where">Áp dụng cho một lượng khí xác định khi cả ba thông số thay đổi.</div>
+  </div>
+  <div class="formula">
+    <div class="f">\(pV = nRT = \dfrac{m}{M}RT\) &nbsp;&nbsp;(Phương trình Clapeyron)</div>
+    <div class="where">\(R = 8{,}31\) J/mol·K (hằng số khí lí tưởng) · \(p\) (Pa), \(V\) (m³), \(T\) (K)</div>
+  </div>
+  <h5>Các đẳng quá trình suy ra từ phương trình trạng thái</h5>
+  <div class="tablewrap"><table>
+    <tr><th>Quá trình</th><th>Thông số không đổi</th><th>Hệ thức</th><th>Tên định luật</th></tr>
+    <tr><td>Đẳng nhiệt</td><td>\(T\)</td><td>\(p_1V_1 = p_2V_2\)</td><td>Boyle</td></tr>
+    <tr><td>Đẳng áp</td><td>\(p\)</td><td>\(V_1/T_1 = V_2/T_2\)</td><td>Charles</td></tr>
+    <tr><td>Đẳng tích</td><td>\(V\)</td><td>\(p_1/T_1 = p_2/T_2\)</td><td>(Gay-Lussac)</td></tr>
+  </table></div>
+  <h5>Thí nghiệm ảo: Tính chất của chất khí</h5>
+  <p>Thử thay đổi nhiệt độ, thể tích, số phân tử và quan sát áp suất ngay trong khung dưới đây (mô phỏng PhET, Đại học Colorado; cần kết nối internet).</p>
+  <figure class="media"><div class="embed"><iframe src="https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_vi.html" title="Mô phỏng PhET: Tính chất của chất khí" loading="lazy" allowfullscreen></iframe></div>
+    <figcaption>Nếu khung không hiện, mở trực tiếp tại <a href="https://phet.colorado.edu/vi/simulations/gas-properties" target="_blank" rel="noopener">trang PhET</a>.</figcaption></figure>
+</section>
+
+<section class="lesson" id="bai12">
+  <h3><span class="num">Bài 12</span> Áp suất khí theo mô hình động học phân tử</h3>
+  <ul>
+    <li>Áp suất khí là kết quả của vô số va chạm của các phân tử khí lên thành bình: mỗi va chạm truyền cho thành bình một xung lượng.</li>
+  </ul>
+  <div class="formula">
+    <div class="f">\(p = \dfrac{1}{3}\,\mu\, m\,\overline{v^2} = \dfrac{2}{3}\,\mu\,\overline{E}_đ\)</div>
+    <div class="where">\(\mu = N/V\): mật độ phân tử (số phân tử/m³) · \(m\): khối lượng một phân tử · \(\overline{v^2}\): trung bình bình phương tốc độ · \(\overline{E}_đ = \tfrac12 m\overline{v^2}\)</div>
+  </div>
+  <figure class="media"><div class="embed embed-video"><iframe src="https://www.youtube.com/embed/h3URIc62iuY" title="Vật lí 12 Bài 12: Áp suất khí theo mô hình động học phân tử" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <figcaption>Video: Bài giảng Bài 12 – Áp suất khí theo mô hình động học phân tử (vninfographic). Nếu video không phát, <a href="https://www.youtube.com/watch?v=h3URIc62iuY" target="_blank" rel="noopener">xem trên YouTube</a>.</figcaption></figure>
+  <div class="tip"><b>Ý nghĩa:</b> áp suất tăng khi mật độ phân tử tăng hoặc khi phân tử chuyển động nhanh hơn (nhiệt độ tăng).</div>
+</section>
+
+<section class="lesson" id="bai13">
+  <h3><span class="num">Bài 13</span> Động năng phân tử khí</h3>
+  <p>So sánh \(pV = \tfrac23 N\overline{E}_đ\) với \(pV = nRT\) ta được:</p>
+  <div class="formula">
+    <div class="f">\(\overline{E}_đ = \dfrac{1}{2}m\overline{v^2} = \dfrac{3}{2}kT\)</div>
+    <div class="where">\(k = \dfrac{R}{N_A} = 1{,}38\cdot10^{-23}\) J/K (hằng số Boltzmann)</div>
+  </div>
+  <div class="formula">
+    <div class="f">\(v_{rms} = \sqrt{\overline{v^2}} = \sqrt{\dfrac{3kT}{m}} = \sqrt{\dfrac{3RT}{M}}\)</div>
+    <div class="where">Tốc độ căn quân phương; \(M\) tính bằng <b>kg/mol</b>.</div>
+  </div>
+  <ul>
+    <li>Động năng tịnh tiến trung bình của phân tử khí <b>tỉ lệ thuận với nhiệt độ tuyệt đối</b> và <b>không phụ thuộc loại khí</b>.</li>
+    <li>Nhiệt độ tuyệt đối là thước đo động năng trung bình của chuyển động nhiệt phân tử. Dạng khác: \(p = \mu k T\).</li>
+  </ul>
+</section>
+</div>
+
+<!-- ===================== TỔNG KẾT ===================== -->
+<div class="summary" id="tong-ket">
+  <h3>📌 Bảng công thức cần nhớ</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Nội dung</th><th>Công thức</th><th>Ghi chú</th></tr>
+    <tr><td>Định luật I NĐLH</td><td>\(\Delta U = A + Q\)</td><td>Nhận: +, cho: −</td></tr>
+    <tr><td>Đổi nhiệt độ</td><td>\(T = t + 273\)</td><td>\(\Delta T = \Delta t\)</td></tr>
+    <tr><td>Làm nóng / làm lạnh</td><td>\(Q = mc\Delta T\)</td><td>\(c_{nước}\approx 4200\) J/kg·K</td></tr>
+    <tr><td>Nóng chảy / đông đặc</td><td>\(Q = \lambda m\)</td><td>\(\lambda_{đá}\approx 3{,}34\cdot10^5\) J/kg</td></tr>
+    <tr><td>Hoá hơi / ngưng tụ</td><td>\(Q = Lm\)</td><td>\(L_{nước}\approx 2{,}26\cdot10^6\) J/kg</td></tr>
+    <tr><td>Cân bằng nhiệt</td><td>\(Q_{toả} = Q_{thu}\)</td><td></td></tr>
+    <tr><td>Lượng chất</td><td>\(n = N/N_A = m/M\)</td><td>\(N_A = 6{,}02\cdot10^{23}\)</td></tr>
+    <tr><td>Boyle · Charles · Đẳng tích</td><td>\(pV\!=\!\text{const}\) · \(V/T\!=\!\text{const}\) · \(p/T\!=\!\text{const}\)</td><td>Lượng khí xác định</td></tr>
+    <tr><td>Phương trình trạng thái</td><td>\(\dfrac{pV}{T}=\text{const}\); \(pV=nRT\)</td><td>\(R = 8{,}31\) J/mol·K</td></tr>
+    <tr><td>Áp suất (ĐHPT)</td><td>\(p = \tfrac13\mu m\overline{v^2} = \tfrac23\mu\overline{E}_đ\)</td><td>\(\mu = N/V\)</td></tr>
+    <tr><td>Động năng phân tử</td><td>\(\overline{E}_đ = \tfrac32 kT\)</td><td>\(k = 1{,}38\cdot10^{-23}\) J/K</td></tr>
+    <tr><td>Tốc độ căn quân phương</td><td>\(v_{rms} = \sqrt{3RT/M}\)</td><td>\(M\) đơn vị kg/mol</td></tr>
+  </table></div>
+</div>
+
+<section class="lesson" id="tu-kiem-tra" style="margin-top:24px">
+  <h3>🧠 Tự kiểm tra nhanh <span style="font-size:14px;font-weight:400;color:var(--muted)">(bấm để xem đáp án)</span></h3>
+  <details><summary>1. Nội năng của một lượng khí lí tưởng phụ thuộc vào đại lượng nào?</summary><p>Chỉ phụ thuộc <b>nhiệt độ</b> (khí lí tưởng bỏ qua thế năng tương tác giữa các phân tử).</p></details>
+  <details><summary>2. Khí nhận nhiệt lượng 100 J và thực hiện công 70 J. Nội năng thay đổi bao nhiêu?</summary><p>\(\Delta U = A + Q = -70 + 100 = 30\) J ⇒ nội năng tăng 30 J.</p></details>
+  <details><summary>3. 37 °C bằng bao nhiêu kelvin?</summary><p>\(T = 37 + 273 = 310\) K.</p></details>
+  <details><summary>4. Vì sao trong quá trình nóng chảy, nhiệt độ của chất rắn kết tinh không đổi dù vẫn nhận nhiệt?</summary><p>Nhiệt lượng nhận vào dùng để phá vỡ liên kết mạng tinh thể (tăng thế năng phân tử), không làm tăng động năng ⇒ nhiệt độ không đổi.</p></details>
+  <details><summary>5. Nén đẳng nhiệt khí từ 6 L xuống 2 L, áp suất thay đổi thế nào?</summary><p>\(p_2 = p_1V_1/V_2 = 3p_1\) ⇒ áp suất tăng gấp 3.</p></details>
+  <details><summary>6. Nhiệt độ tuyệt đối tăng gấp đôi thì tốc độ căn quân phương của phân tử khí thay đổi thế nào?</summary><p>\(v_{rms}\sim\sqrt{T}\) ⇒ tăng \(\sqrt2 \approx 1{,}41\) lần; động năng trung bình tăng gấp 2.</p></details>
+</section>
+</main>
+</div>
+</div>
+<div class="view" id="trang-gioi-thieu" hidden>
+<header class="page-hero"><div class="hero-inner"><h1>Giới thiệu</h1><p>Trang ôn tập lí thuyết Vật lí 12, Chương I và Chương II.</p></div></header>
+<main class="page">
+<h2>Trang này dùng để làm gì?</h2>
+<p>Đây là trang <b>tóm tắt lí thuyết trọng điểm</b> Chương I (Vật lí nhiệt) và Chương II (Khí lí tưởng) môn Vật lí 12, bộ sách <i>Kết nối tri thức với cuộc sống</i>. Trang gom lại kiến thức cốt lõi, công thức cần nhớ và những lưu ý hay gặp khi làm bài, giúp bạn ôn nhanh trước giờ kiểm tra.</p>
+<h2>Trên trang có gì?</h2>
+<ul>
+  <li><b>Tóm tắt 12 bài</b>, mỗi bài có công thức đóng khung, lưu ý và mẹo làm bài.</li>
+  <li><b>Ảnh thật và video YouTube</b>: thí nghiệm chuyển động Brown, định luật Boyle và bài giảng.</li>
+  <li><b>Thí nghiệm ảo</b> PhET để tự thay đổi nhiệt độ, thể tích và xem áp suất thay đổi.</li>
+  <li><b>Bảng công thức</b> tổng hợp và phần <b>Tự kiểm tra</b> có đáp án.</li>
+</ul>
+<h2>Cách ôn hiệu quả</h2>
+<ol>
+  <li>Đọc lướt mục lục bên trái để biết chương có những bài nào.</li>
+  <li>Học từng bài, chú ý các ô <b>Lưu ý</b> màu vàng và <b>Mẹo</b> màu xanh.</li>
+  <li>Che cột công thức trong <a href="#tong-ket">Bảng công thức</a> rồi tự nhớ lại.</li>
+  <li>Làm phần <a href="#tu-kiem-tra">Tự kiểm tra</a>, sau đó mới bấm xem đáp án.</li>
+</ol>
+<h2>Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://phet.colorado.edu/vi/simulations/gas-properties" target="_blank" rel="noopener">PhET – Mô phỏng Tính chất của chất khí</a> (Đại học Colorado Boulder)</li>
+  <li><a href="https://loigiaihay.com/ly-thuyet-mo-hinh-dong-hoc-phan-tu-chat-khi-vat-li-12-ket-noi-tri-thuc-a166229.html" target="_blank" rel="noopener">Lời giải hay – Lý thuyết Mô hình động học phân tử chất khí (Kết nối tri thức)</a></li>
+  <li><a href="https://loigiaihay.com/giai-vat-li-12-bai-8-trang-34-35-36-ket-noi-tri-thuc-a157885.html" target="_blank" rel="noopener">Lời giải hay – Giải Vật lí 12 Bài 8 (Kết nối tri thức)</a></li>
+  <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> – nguồn ảnh minh họa</li>
+  <li><a href="https://www.youtube.com/watch?v=NCE8RdMjuqk" target="_blank" rel="noopener">YouTube – Thí nghiệm quan sát chuyển động Brown trong không khí</a></li>
+  <li><a href="https://katex.org/" target="_blank" rel="noopener">KaTeX</a> – thư viện hiển thị công thức toán trên trang</li>
+</ul>
+</main>
+</div>
+<div class="view" id="trang-tin-tuc" hidden>
+<header class="page-hero"><div class="hero-inner"><h1>Tin tức</h1><p>Những cập nhật mới trên trang ôn tập.</p></div></header>
+<main class="page">
+<ul class="news">
+<li><article><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brownian_motion_gamboge.jpg?width=600" referrerpolicy="no-referrer" alt="Quỹ đạo chuyển động Brown" loading="lazy">
+  <div class="body"><time>Tháng 12/2026</time><h2>Thêm video thí nghiệm chuyển động Brown</h2><p>Bài 8 có video thí nghiệm quan sát chuyển động Brown trong không khí, bằng chứng cho thấy phân tử khí chuyển động hỗn loạn không ngừng.</p><a href="#bai8">Xem ở Bài 8 →</a></div></article></li>
+<li><article><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bike_pump.jpg?width=600" referrerpolicy="no-referrer" alt="Bơm xe đạp" loading="lazy">
+  <div class="body"><time>Tháng 12/2026</time><h2>Có thêm thí nghiệm ảo PhET</h2><p>Khung mô phỏng PhET “Tính chất của chất khí” được nhúng ngay trong Bài 11 để bạn tự kiểm chứng các định luật chất khí.</p><a href="#bai11">Thử ngay →</a></div></article></li>
+<li><article><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Clinical_thermometer_38.7.JPG?width=600" referrerpolicy="no-referrer" alt="Nhiệt kế y tế" loading="lazy">
+  <div class="body"><time>Tháng 12/2026</time><h2>Bổ sung ảnh và video bài giảng</h2><p>Bài 1, 3, 5, 8, 9 có thêm ảnh thật; Bài 1, 9 và 12 có thêm video bài giảng, thí nghiệm từ YouTube.</p><a href="#bai3">Xem hình →</a></div></article></li>
+<li><article><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dry-ice-09560.jpg?width=600" referrerpolicy="no-referrer" alt="Đá khô thăng hoa" loading="lazy">
+  <div class="body"><time>Tháng 12/2026</time><h2>Mở hòm thư góp ý</h2><p>Phát hiện lỗi công thức hay muốn thêm nội dung? Gửi góp ý cho nhóm biên soạn qua trang Liên hệ.</p><a href="#gop-y">Gửi góp ý →</a></div></article></li>
+</ul>
+</main>
+</div>
+<div class="view" id="trang-lien-he" hidden>
+<header class="page-hero"><div class="hero-inner"><h1>Liên hệ – Góp ý</h1><p>Gửi câu hỏi, góp ý hoặc đăng ký nhận tin khi có bài mới.</p></div></header>
+<main class="page">
+<h2>Liên hệ nhóm biên soạn</h2>
+<p>Bạn có câu hỏi về nội dung, phát hiện lỗi hoặc muốn đề xuất thêm bài? Điền vào form bên dưới.</p>
+<h2 id="gop-y">Góp ý / Đăng ký nhận tin</h2>
+<div class="form-card">
+<form id="form-gop-y" novalidate>
+  <div class="form-row">
+    <div class="field"><label for="ho-ten">Họ và tên</label><input type="text" id="ho-ten" name="ho-ten" autocomplete="name" required placeholder="Nguyễn Văn A"></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required placeholder="ban@email.com"></div>
+  </div>
+  <fieldset class="field"><legend>Bạn là</legend><div class="choices">
+    <label><input type="radio" name="vai-tro" value="Học sinh" checked> Học sinh</label>
+    <label><input type="radio" name="vai-tro" value="Giáo viên"> Giáo viên</label>
+    <label><input type="radio" name="vai-tro" value="Phụ huynh"> Phụ huynh</label>
+  </div></fieldset>
+  <div class="field"><label for="noi-dung-gop-y">Góp ý về</label><select id="noi-dung-gop-y" name="chu-de">
+    <option>Chương I – Vật lí nhiệt</option><option>Chương II – Khí lí tưởng</option><option>Bảng công thức</option><option>Phần Tự kiểm tra</option><option>Giao diện trang web</option><option>Khác</option>
+  </select></div>
+  <div class="field"><label for="loi-nhan">Nội dung</label><textarea id="loi-nhan" name="loi-nhan" required maxlength="1000" placeholder="Viết góp ý của bạn…"></textarea></div>
+  <label class="check"><input type="checkbox" name="nhan-tin" value="co"> Đăng ký nhận tin khi trang có bài tóm tắt mới</label>
+  <div class="btns"><button class="btn primary" type="submit">Gửi góp ý</button><button class="btn ghost" type="reset">Nhập lại</button></div>
+  <p class="form-msg" id="form-msg" role="status" aria-live="polite" hidden></p>
+</form>
+</div>
+</main>
+</div>
+<footer>Tóm tắt dựa trên cấu trúc SGK Vật lí 12 – bộ Kết nối tri thức với cuộc sống (NXB Giáo dục Việt Nam). Số liệu hằng số lấy giá trị làm tròn thường dùng trong SGK.<br><a href="#trang-gioi-thieu">Giới thiệu</a> · <a href="#trang-tin-tuc">Tin tức</a> · <a href="#trang-lien-he">Liên hệ – Góp ý</a></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});
+  }
+  var links=[].slice.call(document.querySelectorAll("nav.toc a"));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+  function onScroll(){
+    var idx=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<120) idx=i; });
+    links.forEach(function(a,i){a.classList.toggle("active",i===idx);});
+  }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+});
+</script>
+
+<script>// Form góp ý: kiểm tra thông tin rồi hiện lời cảm ơn (chưa gửi lên máy chủ)
+(function () {
+  var form = document.getElementById("form-gop-y");
+  var msg = document.getElementById("form-msg");
+  if (!form) return;
+  var justSent = false;
+  function show(text, ok) { msg.textContent = text; msg.className = "form-msg " + (ok ? "ok" : "err"); msg.hidden = false; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var bad = null;
+    form.querySelectorAll("[required]").forEach(function (el) {
+      var valid = el.value.trim() !== "" && el.checkValidity();
+      el.setAttribute("aria-invalid", valid ? "false" : "true");
+      if (!valid && !bad) bad = el;
+    });
+    if (bad) {
+      show(bad.type === "email" && bad.value.trim() ? "Email chưa đúng định dạng." : "Vui lòng điền đủ họ tên, email và nội dung.", false);
+      bad.focus();
+      return;
+    }
+    var d = new FormData(form);
+    show("Cảm ơn " + d.get("ho-ten").trim() + " (" + d.get("vai-tro") + ") đã góp ý về “" + d.get("chu-de") + "”!" +
+      (d.get("nhan-tin") ? " Bạn đã đăng ký nhận tin." : ""), true);
+    justSent = true; form.reset(); justSent = false;
+    form.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
+  });
+  form.addEventListener("reset", function () { if (!justSent) msg.hidden = true; });
+})();
+
+// Khi mở file trực tiếp (file:///), YouTube báo lỗi 153 vì không có địa chỉ trang.
+// Lúc đó thay khung video bằng ảnh bìa, bấm vào sẽ mở video trên YouTube.
+(function () {
+  if (location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+    var id = f.src.split("/embed/")[1].split(/[?&]/)[0];
+    var a = document.createElement("a");
+    a.className = "yt-card";
+    a.href = "https://www.youtube.com/watch?v=" + id;
+    a.target = "_blank"; a.rel = "noopener";
+    a.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)";
+    a.setAttribute("aria-label", "Xem trên YouTube: " + f.title);
+    a.innerHTML = "<span></span><em>▶ Bấm để xem trên YouTube</em>";
+    f.replaceWith(a);
+  });
+})();
+</script>
+<script>
+// Gộp 4 trang trong 1 file: mỗi trang là một khối .view, chỉ hiện khối đang chọn
+(function(){
+  var views=[].slice.call(document.querySelectorAll(".view"));
+  var links=[].slice.call(document.querySelectorAll(".menu a"));
+  function go(){
+    var id=decodeURIComponent(location.hash.slice(1))||"trang-chu";
+    var el=document.getElementById(id); if(!el) el=document.getElementById("trang-chu");
+    var view=el.classList.contains("view")?el:el.closest(".view");
+    var changed=view.hidden; views.forEach(function(v){v.hidden=(v!==view);});
+    links.forEach(function(a){ if(a.getAttribute("href")==="#"+view.id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    document.title=(view.id==="trang-chu"?"":(view.querySelector("h1").textContent+" – "))+"Vật lí 12 – Tóm tắt Chương I & II";
+    if(el===view) window.scrollTo({top:0,behavior:"instant"}); else el.scrollIntoView({behavior:changed?"instant":"smooth"});
+  }
+  window.addEventListener("hashchange",go); go();
+})();
+</script>
+</body>
+</html>
